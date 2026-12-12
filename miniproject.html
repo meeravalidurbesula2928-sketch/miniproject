@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Information Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f4f9;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background: #1e3a8a;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #facc15;
+}
+
+.container {
+    padding: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #0001;
+}
+
+.card h3 {
+    color: #1e40af;
+    margin-bottom: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 14px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #1e3a8a;
+    color: white;
+}
+
+.profile {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    line-height: 2;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 15px;
+    }
+    nav {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Information Portal</h1>
+    <p>Welcome to Our College Portal</p>
+</header>
+
+<nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('profile')">Profile</a>
+    <a onclick="showPage('attendance')">Attendance</a>
+    <a onclick="showPage('results')">Results</a>
+    <a onclick="showPage('timetable')">Timetable</a>
+</nav>
+
+<div class="container">
+
+<section id="home" class="page active">
+    <h2>Student Dashboard</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Total Subjects</h3>
+            <h1>6</h1>
+        </div>
+        <div class="card">
+            <h3>Attendance</h3>
+            <h1>92%</h1>
+        </div>
+        <div class="card">
+            <h3>CGPA</h3>
+            <h1>8.5</h1>
+        </div>
+        <div class="card">
+            <h3>Semester</h3>
+            <h1>4th</h1>
+        </div>
+    </div>
+</section>
+
+<section id="profile" class="page">
+    <h2>Student Profile</h2>
+    <div class="profile">
+        <p><b>Name:</b> Rahul Kumar</p>
+        <p><b>Roll Number:</b> 24CS101</p>
+        <p><b>Department:</b> Computer Science</p>
+        <p><b>Year:</b> Second Year</p>
+        <p><b>Email:</b> rahul@gmail.com</p>
+        <p><b>College:</b> ABC Engineering College</p>
+    </div>
+</section>
+
+<section id="attendance" class="page">
+    <h2>Attendance Details</h2>
+    <table>
+        <tr><th>Subject</th><th>Attendance</th><th>Status</th></tr>
+        <tr><td>Python</td><td>95%</td><td>Good</td></tr>
+        <tr><td>DBMS</td><td>90%</td><td>Good</td></tr>
+        <tr><td>Java</td><td>88%</td><td>Good</td></tr>
+        <tr><td>Mathematics</td><td>85%</td><td>Good</td></tr>
+    </table>
+</section>
+
+<section id="results" class="page">
+    <h2>Examination Results</h2>
+    <table>
+        <tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>
+        <tr><td>Python</td><td>90</td><td>A+</td></tr>
+        <tr><td>DBMS</td><td>85</td><td>A</td></tr>
+        <tr><td>Java</td><td>88</td><td>A</td></tr>
+        <tr><td>Mathematics</td><td>92</td><td>A+</td></tr>
+    </table>
+</section>
+
+<section id="timetable" class="page">
+    <h2>Class Timetable</h2>
+    <table>
+        <tr><th>Day</th><th>9 AM</th><th>10 AM</th><th>11 AM</th></tr>
+        <tr><td>Monday</td><td>Python</td><td>DBMS</td><td>Java</td></tr>
+        <tr><td>Tuesday</td><td>Maths</td><td>Python</td><td>English</td></tr>
+        <tr><td>Wednesday</td><td>Java</td><td>DBMS</td><td>Maths</td></tr>
+        <tr><td>Thursday</td><td>Python</td><td>English</td><td>Java</td></tr>
+        <tr><td>Friday</td><td>DBMS</td><td>Maths</td><td>Python</td></tr>
+    </table>
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 Student Information Portal | All Rights Reserved</p>
+</footer>
+
+<script>
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+}
+</script>
+
+</body>
+</html>
